@@ -15,6 +15,18 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def git_state(root: Path) -> tuple[str | None, bool | None]:
+    # ZIP downloads have no checkout. Do not pick up a parent repository's
+    # HEAD or claim the extracted files are clean. A worktree has a .git file.
+    if not (root / ".git").exists():
+        return None, None
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
+                            text=True, check=True).stdout.strip()
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True,
+                            text=True, check=True).stdout
+    return commit, bool(status)
+
+
 def inventory(root: Path = ROOT) -> dict:
     rows = []
     for directory in sorted((root / "techniques").iterdir()):
@@ -85,8 +97,7 @@ def main() -> int:
                 metadata[name] = version(name)
             except PackageNotFoundError:
                 metadata[name] = "not installed"
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        commit, dirty = git_state(ROOT)
         args.json_output.parent.mkdir(parents=True, exist_ok=True)
         args.json_output.write_text(json.dumps({"commit": commit, "working_tree_dirty": dirty, "tool_versions": metadata, "inventory": data}, indent=2) + "\n", encoding="utf-8")
     print(f"OK: inventory covers {data['totals']['detcards']} DetCards, {data['totals']['sigma_rules']} Sigma rules and {data['totals']['network_rules']} IDPS signatures.")

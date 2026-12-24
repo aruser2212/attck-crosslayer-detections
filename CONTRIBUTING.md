@@ -9,6 +9,12 @@ expectations and native query parity. Sigma identifiers must be UUIDv4.
 GitHub Actions use full commit pins with version comments; update the pin only
 after checking the official action's runtime and inputs.
 
+Keep YARA fixtures in `tests/fixtures/yara/cases.json` as incomplete text.
+For request tests stop at the opening bracket. For VBA leave procedure
+declarations incomplete and use empty command literals or an unbound variable.
+Record the expected rule names and string identifiers even for negative cases.
+Run `python tools/check_yara.py` to validate the manifest and each input.
+
 Publish changes on a working branch and merge after `structure-and-predicates`,
 `suricata-replay` and `elastic-basic-replay` pass for the current commit.
 

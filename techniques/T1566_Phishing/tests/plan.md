@@ -6,13 +6,13 @@
 
 - `python tools/check_sigma.py`: pySigma parsing и [source-scoped predicate fixtures](../../../tests/fixtures/sigma/predicates.json), включая правила этой техники; выполнение Sigma в SIEM не проверяется.
 - `python tools/check_network.py`: pinned Suricata 8.0.4, загрузка правил и [синтетический PCAP replay](../../../tests/fixtures/network/cases.json) с ожидаемыми SID и количеством алертов; нужен Docker.
-- `python tools/check_yara.py`: native libyara и [инертные source fixtures](../../../tests/fixtures/yara/cases.json), которые не исполняются.
+- `python tools/check_yara.py`: libyara сканирует [30 фрагментов VBA](../../../tests/fixtures/yara/cases.json) с незавершёнными объявлениями процедур. Для каждого случая сверяются итог правила и найденные строки.
 
 Эти проверки подтверждают поведение перечисленных fixtures. Они не измеряют эксплуатационные TPR/FPR и не доказывают полное покрытие техники.
 
-VBA fixtures включают statement-форму `Shell "command", vbHide`, переменную
-аргумента, parenthesized/`Call`-формы, простое присваивание результата, регистр,
-tabs и CRLF. Отрицательные примеры содержат настоящий `AutoOpen`, но только
+Тесты VBA проверяют форму Shell с пустой строкой или переменной без значения,
+начало вызова со скобками, форму с `Call`, простое присваивание, регистр,
+табуляцию и CRLF. Часть отрицательных примеров содержит маркер `AutoOpen` и
 комментарий или строковое упоминание Shell/CreateObject, похожее имя функции
 или присваивание имени Shell. Отдельно зафиксированы неподдержанные inline
 `If`, colon-separated и line-continuation формы. Вызов из другой процедуры

@@ -8,6 +8,17 @@ Each DetCard links the detection logic to its data requirements, test fixtures a
 
 Replay checks how rules behave on the supplied data. Production accuracy remains unmeasured.
 
+## Source downloads
+
+The [current ZIP](https://github.com/aruser2212/attck-crosslayer-detections/archive/refs/heads/main.zip)
+includes all 38 YARA cases as incomplete text fragments. Older snapshots contain
+source examples that can trigger antivirus alerts. Keep endpoint protection
+enabled. If a download is flagged, leave it blocked and report the commit,
+detection name and relative path without attaching the file.
+
+Run the same checks from the extracted directory. In a ZIP download the
+coverage report records the Git revision and working tree status as `null`.
+
 ## Try it
 
 With Python 3.12 and Make:

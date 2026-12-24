@@ -44,7 +44,7 @@ Office add-ins, отчётные макросы и старые корпорат
 
 - `python tools/check_sigma.py` — разбор pySigma и сопоставление предикатов с [общими fixtures](../../tests/fixtures/sigma/predicates.json), включая правила этой техники. Это проверка синтетических событий, а не выполнение Sigma в SIEM или оценка TPR/FPR.
 - `python tools/check_network.py` — загрузка всех правил и replay [синтетического PCAP-корпуса](../../tests/fixtures/network/cases.json) в закреплённой Suricata 8.0.4; нужен Docker. Совместимость со Snort не проверена.
-- `python tools/check_yara.py` — компиляция libyara и сканирование [инертных source fixtures](../../tests/fixtures/yara/cases.json); код образцов не исполняется.
+- `python tools/check_yara.py` — проверка [30 фрагментов VBA](../../tests/fixtures/yara/cases.json) через libyara. В них нет завершённых объявлений процедур и команд для запуска.
 - Hunt-файлы этой техники остаются `design-only`: исполнение first-seen, временных корреляций и готовый SIEM-адаптер для них не проверены. Текущий Hunt v1 исполняет только три T1110-агрегации.
 
 VBA YARA распознаёт отдельную строку `Shell "command", vbHide` или `Shell commandVariable`,
