@@ -20,7 +20,7 @@ Administration write access; contents write access is insufficient. For an
 unprotected main, a repository administrator can apply it with:
 
 ```bash
-gh api --method PUT repos/aruser2212/attck-top10-crosslayer-detections/branches/main/protection --input .github/main-protection.json
+gh api --method PUT repos/aruser2212/attck-crosslayer-detections/branches/main/protection --input .github/main-protection.json
 ```
 
 Inspect existing protection before applying this configuration and preserve any

@@ -4,7 +4,7 @@ rule VBA_AutoExec_Shell_Heuristic
 {
   meta:
     description = "Extracted VBA source: auto-execution entry point and shell invocation"
-    author = "ATT&CK Top-10 project contributors"
+    author = "ATT&CK Cross-Layer Detections contributors"
     reference = "ATT&CK T1566"
     confidence = "medium"
     input = "Extracted/decompressed VBA source, not raw OLE/OOXML"

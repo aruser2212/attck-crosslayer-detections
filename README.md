@@ -1,10 +1,12 @@
-# ATT&CK Top-20 Cross-Layer Detections
+# ATT&CK Cross-Layer Detections
 
-[![Validate repository](https://github.com/aruser2212/attck-top10-crosslayer-detections/actions/workflows/validate.yml/badge.svg)](https://github.com/aruser2212/attck-top10-crosslayer-detections/actions/workflows/validate.yml)
+[![Validate repository](https://github.com/aruser2212/attck-crosslayer-detections/actions/workflows/validate.yml/badge.svg)](https://github.com/aruser2212/attck-crosslayer-detections/actions/workflows/validate.yml)
 
-Detection engineering library for a curated selection of **twenty ATT&CK technique families**, with **Sigma**, **Suricata**, **YARA**, bounded replay engines and **free Elasticsearch Basic**. Ten Windows process rules have a shared Sysmon XML → normalized event → offline/native query path; Windows T1110 also has durable pipelines. Top-20 is a project selection, not an official MITRE ranking. The repository URL retains its historical Top-10 name.
+This library covers **20 MITRE ATT&CK technique families** across Windows, Linux and network traffic. It includes **Sigma**, **Suricata** and **YARA** rules, offline tests and reproducible replay on **Elasticsearch Basic**. The project selects these techniques independently of MITRE.
 
-DetCards connect detection logic, telemetry assumptions, fixtures and declared validation scope. Native checks and positive/negative replay are kept separate from production accuracy claims.
+Each DetCard links the detection logic to its data requirements, test fixtures and validation scope. Ten Windows process rules share a path from Sysmon XML to normalized events, with matching offline and Elasticsearch queries. Two Windows T1110 hunts also support continuous processing with persistent state.
+
+Replay checks how rules behave on the supplied data. Production accuracy remains unmeasured.
 
 ## Try it
 
