@@ -2,6 +2,12 @@
 
 ## Unreleased — precise detection candidates and verified Basic replay
 
+- Replace complete PHP and VBA examples with incomplete lexical probes. All 38
+  case IDs and rule verdicts are preserved. The checker now verifies individual
+  YARA string matches on positives and negatives and scans the raw manifest.
+  The two detection rules are unchanged.
+- Allow `make check` and `make coverage` to write the inventory from an
+  extracted source archive without Git. Checkout errors still fail the check.
 - Normalize truncated HTTP responses, protocol failures and socket read errors in the shared Elasticsearch client. Verify that all four watch modes report the failure and complete the next iteration successfully, while retaining credential-safe errors and redirect rejection.
 - Require the original Microsoft-Windows-Eventlog provider for System 104; reject missing, unrelated and similarly named providers in source-scoped Sigma fixtures.
 - Recognize VBA Shell statements without parentheses, preserving direct/Call/simple-assignment forms. Anchor Shell and WScript.Shell creation to source lines to exclude ordinary comments and quoted mentions; document inline/control-flow limitations and retain legitimate automation candidates.
